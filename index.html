@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1769e0"><meta name="description" content="Socialize — connect, share and discover.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>Socialize</title>
+</head>
+<body>
+<div id="app">
+  <header class="top"><div class="brand"><span class="brandmark">S</span><span>socialize</span></div><button id="logout" class="quiet hidden">Log out</button></header>
+  <main id="auth" class="auth">
+    <section class="hero"><div class="orb">S</div><h1>Make it social.</h1><p>Share moments. Find your people.</p></section>
+    <section class="panel">
+      <div class="tabs"><button class="tab active" data-tab="login">Log in</button><button class="tab" data-tab="signup">Create account</button></div>
+      <form id="loginForm" class="form">
+        <label>Email<input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required></label>
+        <button class="primary">Log in</button>
+      </form>
+      <form id="signupForm" class="form hidden">
+        <label>Display name<input id="newName" maxlength="30" placeholder="What should people call you?" required></label>
+        <label>Email<input id="newEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required></label>
+        <label>Date of birth<input id="birthday" type="date" required></label>
+        <p class="hint">Socialize is for people aged 14 and over. Your birthday is used for the age check.</p>
+        <button class="primary">Create account</button>
+      </form>
+      <p id="authMessage" class="message" role="status"></p>
+    </section>
+    <p class="disclaimer">Prototype only: accounts and content stay on this device. Don't use a real password or upload private photos. Online accounts and secure storage aren't connected yet.</p>
+  </main>
+  <main id="social" class="hidden">
+    <section id="feedPage" class="page">
+      <div class="welcome"><div><p class="eyebrow">YOUR COMMUNITY</p><h1>Home feed</h1></div><span class="avatar" id="myAvatar">S</span></div>
+      <form id="postForm" class="composer panel">
+        <textarea id="postText" maxlength="500" placeholder="What's happening?"></textarea>
+        <div class="composerBottom"><label class="upload">＋ Photo<input id="postPhoto" type="file" accept="image/*" hidden></label><span id="photoName" class="hint"></span><button class="primary small">Post</button></div>
+      </form>
+      <div id="feed" class="feed"></div>
+    </section>
+    <section id="friendsPage" class="page hidden"><p class="eyebrow">YOUR PEOPLE</p><h1>Friends</h1><div class="panel"><h3>Find people</h3><p class="hint">This prototype has sample profiles. Real friend requests need an online backend.</p><div id="people"></div></div><div class="panel"><h3>Your friends</h3><div id="friendList"></div></div></section>
+    <section id="messagesPage" class="page hidden"><p class="eyebrow">PRIVATE CONVERSATIONS</p><h1>Messages</h1><div class="panel"><p class="hint">Local demo conversations only. These messages are not sent to other people.</p><div id="chatList"></div><div id="chatArea" class="hidden"><h3 id="chatTitle"></h3><div id="chatMessages" class="chatMessages"></div><form id="chatForm" class="chatSend"><input id="chatInput" maxlength="300" placeholder="Write a message..." required><button class="primary small">Send</button></form></div></div></section>
+    <section id="reelsPage" class="page hidden"><p class="eyebrow">SHORT VIDEOS</p><h1>Reels</h1><div class="panel"><label class="upload">＋ Choose a video<input id="reelFile" type="file" accept="video/*" hidden></label><p class="hint">Videos are previewed on this device only in this prototype.</p></div><div id="reels" class="reels"></div></section>
+    <section id="profilePage" class="page hidden"><p class="eyebrow">YOUR SPACE</p><h1>Profile</h1><div class="panel profileCard"><span class="avatar big" id="profileAvatar">S</span><h2 id="profileName"></h2><p id="profileEmail" class="hint"></p><p id="profileStats" class="hint"></p><button id="editProfile" class="secondary">Edit display name</button></div><div class="panel safety"><h3>Safety & privacy</h3><p>Block or report options are available on posts. In this demo, blocked accounts are hidden only on this device.</p><button id="showBlocked" class="secondary">View blocked accounts</button></div></section>
+  </main>
+  <nav id="nav" class="nav hidden">
+    <button data-page="feedPage" class="navbtn active"><b>⌂</b><span>Home</span></button>
+    <button data-page="friendsPage" class="navbtn"><b>♧</b><span>Friends</span></button>
+    <button data-page="messagesPage" class="navbtn"><b>▤</b><span>Chats</span></button>
+    <button data-page="reelsPage" class="navbtn"><b>▷</b><span>Reels</span></button>
+    <button data-page="profilePage" class="navbtn"><b>○</b><span>Profile</span></button>
+  </nav>
+</div>
+<div id="modal" class="modal hidden"><div class="modalBox"><button id="closeModal" class="close">×</button><div id="modalContent"></div></div></div>
+<script src="app.js"></script><script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body></html>

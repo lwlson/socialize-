@@ -1,0 +1,9 @@
+{
+  "name": "Socialize",
+  "short_name": "Socialize",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fc",
+  "theme_color": "#1769e0",
+  "description": "Connect, share and discover."
+}
